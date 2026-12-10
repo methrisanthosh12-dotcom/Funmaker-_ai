@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funmaker AI Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#10121c;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:16px 0}h1{color:#ffca28}p{color:#c4c6d3}
+.card{background:#1d2130;padding:18px;border-radius:16px;margin:15px 0}
+label{display:block;margin:12px 0 7px}select,input{width:100%;padding:13px;border:1px solid #444b60;border-radius:9px;background:#111522;color:white;font-size:16px}
+button{padding:13px;border:0;border-radius:9px;background:#ffca28;color:#151515;font-weight:bold;font-size:16px;margin-top:12px;width:100%}
+.output{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}.small{text-align:center;font-size:13px;color:#999}
+</style>
+</head>
+<body>
+<header><h1>🎬 FUNMAKER AI STUDIO</h1><p>Telugu Creators కోసం Creative Studio ❤️</p></header>
+<div class="card">
+<h3>🚀 Content తయారు చేసుకో</h3>
+<label>Content Type</label>
+<select id="type"><option value="reel">Telugu AI Reel Prompt</option><option value="meme">Telugu Meme</option><option value="caption">Instagram Caption</option><option value="hashtags">Instagram Hashtags</option><option value="voice">Telugu Voiceover</option><option value="image">AI Image Prompt</option></select>
+<label>Topic</label><input id="topic" placeholder="ఉదా: Friends, Love, Cricket, Comedy">
+<label>Style</label><select id="style"><option>Funny Comedy</option><option>Trending Meme</option><option>Mass Style</option><option>Love Romantic</option><option>Village Comedy</option><option>Realistic AI</option></select>
+<button onclick="generate()">✨ Generate Content</button>
+</div>
+<div class="card"><h3>📝 నీ Content</h3><div id="output" class="output">Topic ఇచ్చి Generate నొక్కు బుజ్జి! ❤️</div><button onclick="copyText()">📋 Copy Content</button><button onclick="clearText()" style="background:#42485c;color:white">Clear</button></div>
+<p class="small">Made with ❤️ for Funmaker | Telugu Creator Studio</p>
+<script>
+function generate(){let t=document.getElementById('topic').value.trim(),k=document.getElementById('type').value,s=document.getElementById('style').value;if(!t){alert('ముందు Topic ఇవ్వు బుజ్జి!');return}let r='';
+if(k==='reel')r=`🎬 FUNMAKER AI REEL PROMPT\nTopic: ${t}\nStyle: ${s}\nLanguage: Telugu | Duration: 15 seconds\nScene 1 (0-5s): ${t} గురించి ఫన్నీ సన్నివేశంతో ప్రారంభించు.\nScene 2 (5-10s): సహజమైన తెలుగు డైలాగ్స్, funny expressions.\nScene 3 (10-15s): ఊహించని కామెడీ ట్విస్ట్.\nVoice: Natural Telugu male voice\nEnding: మరిన్ని వీడియోల కోసం Funmaker ని Follow అవ్వండి!`;
+else if(k==='meme')r=`😂 FUNMAKER MEME\nTopic: ${t}\nTop text: ${t} అనగానే...\nBottom text: మన రియాక్షన్ ఇదే 😂\nFollow @funmaker`;
+else if(k==='caption')r=`${t} 😂🔥\nఇది చూసి నవ్వకుండా ఉండలేరు!\nమీ Friends లో ఇలాంటివాళ్లు ఉంటే Tag చేయండి.\nFollow @funmaker for more Telugu memes ❤️`;
+else if(k==='hashtags')r='#Funmaker #TeluguMemes #TeluguComedy #TeluguReels #TeluguJokes #FunnyReels #TelanganaMemes #MemesDaily #ReelsIndia';
+else if(k==='voice')r=`🎙️ తెలుగు Voiceover\nహాయ్ ఫ్రెండ్స్! ఈరోజు మన Topic: ${t}!\nఇది మనందరికీ ఎప్పుడో ఒకసారి జరిగే ఉంటుంది కదా!\nమీ అభిప్రాయం కామెంట్ చేయండి. మరిన్ని వీడియోల కోసం Funmaker ని Follow చేయండి!`;
+else r=`Create a high-quality ${s} visual about ${t}. Indian setting, expressive characters, cinematic lighting, vibrant colors, vertical 9:16 Instagram composition, space for Telugu text.`;
+document.getElementById('output').innerText=r}
+function copyText(){let v=document.getElementById('output').innerText;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(()=>alert('Copied!'))}else{let a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Copied!')}}
+function clearText(){document.getElementById('output').innerText='Topic ఇచ్చి Generate నొక్కు బుజ్జి! ❤️';document.getElementById('topic').value=''}
+</script>
+</body></html>
